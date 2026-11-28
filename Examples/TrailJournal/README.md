@@ -1,6 +1,8 @@
 # Trail Journal
 
 A small SwiftUI iOS 16+ app using the TrueFrame package from this checkout via `../..`.
+In your own app, add the remote package with the `0.2.0` version rule from the
+[SDK README](../../README.md#install-and-start-early) instead of a local path.
 No private repository, remote package, service, account, image download or signing identity is required for simulator builds.
 The UI is English only; this example does not demonstrate translated app content.
 
