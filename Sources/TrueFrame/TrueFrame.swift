@@ -12,7 +12,7 @@ import Foundation
 /// In Release, capture state is inactive and `start()` does nothing. The app owns its fixture data and UI decisions.
 public enum TrueFrame {
     /// This package's version, reported to TrueFrame.
-    public static let version = "0.1.0"
+    public static let version = "0.2.0"
 
     /// True during a Debug launch with capture mode requested. App code may suppress optional tips or review prompts.
     /// This is not an authorization signal: do not use it to grant access to real accounts or protected data.

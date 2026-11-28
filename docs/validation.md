@@ -110,6 +110,30 @@ same-session internal rehearsal, not a customer's later release, a time-savings 
 Runtime evidence/builds were retained locally; no screenshots or app binaries were added to this repository,
 and no package release tags were created.
 
+## 0.2.0 source preparation
+
+Checked **28 November 2026** on macOS 27.2.1 with Xcode 27.2 (27B52) and Apple Swift 6.4.2, against source `cd36e6f`
+(baseline `dc69e60` plus the version and install-guidance change). The only implementation change is `TrueFrame.version`,
+which `AppShots.version` and the handshake's `version` field report, moving from `0.1.0` to `0.2.0`; the handshake test
+now expects `0.2.0`. Products, aliases, `APPSHOTS_*` keys, the `AppShots/package.json` location and fields, and Release
+behavior are unchanged.
+
+- The three host commands above: Debug **10 tests passed** (6 SDK, 4 example), Release build passed, Release
+  **2 tests passed**. No compiler warnings.
+- The two simulator commands above: Debug and Release **BUILD SUCCEEDED**, unsigned, arm64 and x86_64, with only the
+  same App Intents metadata notice. The byte scan found all three markers in `TrailJournal.debug.dylib` and none in
+  the Release binaries.
+- Version rules were resolved against a throwaway local clone carrying a local-only `0.2.0` tag (never pushed),
+  using minimal consumer packages built with host `swift build`. `from: "0.2.0"` with the TrueFrame product and
+  `from: "0.1.0"` with the AppShots product both resolved to `0.2.0` and built. `exact: "0.1.0"` with the TrueFrame
+  product failed with "product 'TrueFrame' … not found", as the README warns.
+- `plutil -lint` on the project and `git diff --check` passed.
+
+These are compiler, host and local resolver checks only. No simulator was booted and no app was launched; the runtime
+rehearsal above (SDK reporting `0.1.0`) was not repeated. Whether the current Mac tool accepts a handshake reporting
+`0.2.0` was not re-checked in this repository. Resolution against the published GitHub tag is unproved until that tag
+exists. This check created no tag or release.
+
 ## Remaining limits
 
 The supplied simulator slot still needs adapting to the installed device/runtime. This example is English only and has

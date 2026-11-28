@@ -44,7 +44,7 @@ final class TrueFrameTests: XCTestCase {
         decoder.dateDecodingStrategy = .iso8601
         let contents = try decoder.decode(Handshake.Contents.self,
                                           from: Data(contentsOf: handshake.appendingPathComponent("package.json")))
-        XCTAssertEqual(contents.version, "0.1.0")
+        XCTAssertEqual(contents.version, "0.2.0")
         XCTAssertEqual(contents.features, ["captureMode", "fixtures", "clock"])
         XCTAssertFalse(contents.clockSet)
         XCTAssertTrue(contents.captureMode)
