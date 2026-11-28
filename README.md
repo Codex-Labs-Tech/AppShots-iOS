@@ -8,9 +8,8 @@ Formerly AppShots. The repository URL remains `https://github.com/Codex-Labs-Tec
 Use the **TrueFrame** product, `import TrueFrame`, and `TrueFrame.start()` for new integrations.
 The **AppShots** product/import and `AppShots.start()` remain supported aliases sharing the same state.
 `APPSHOTS_*` environment keys and the `Library/Application Support/AppShots/package.json` handshake are unchanged.
-This source reports package version `0.2.0`, the first version with the TrueFrame product. The `0.2.0` tag is
-created after this source is merged; until that tag is listed in the repository, `0.2.0` is prepared, not released.
-The existing `0.1.0` tag is not rewritten and contains only the older AppShots product.
+[Version `0.2.0`](https://github.com/Codex-Labs-Tech/AppShots-iOS/releases/tag/0.2.0) is the first release with the
+TrueFrame product. The existing `0.1.0` tag is not rewritten and contains only the older AppShots product.
 
 ## Start without the SDK
 
@@ -24,9 +23,9 @@ See [capture recipes](docs/capture-recipes.md) for the current Mac config and CL
 
 1. In Xcode, choose **File › Add Package Dependencies…** and enter
    `https://github.com/Codex-Labs-Tech/AppShots-iOS`. Choose **Up to Next Major Version** from **0.2.0**, then add
-   **TrueFrame** to the app target. If Xcode cannot find `0.2.0`, the tag is not published yet: temporarily choose
-   **Branch: main** and switch to the version rule once it is. A rule resolving to `0.1.0` has only the older
-   **AppShots** product/import. Existing AppShots integrations keep that product and import in `0.2.0`.
+   **TrueFrame** to the app target. A rule resolving to `0.1.0` has only the older **AppShots** product/import.
+   Existing AppShots integrations keep that product and import in `0.2.0`; an Up to Next Major rule (`from:`)
+   starting at `0.1.0` resolves to it.
    In a `Package.swift`, use `.package(url: "https://github.com/Codex-Labs-Tech/AppShots-iOS", from: "0.2.0")`
    and `.product(name: "TrueFrame", package: "AppShots-iOS")`. A checkout can also be added as a local package;
    the example does this.

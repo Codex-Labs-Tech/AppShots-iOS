@@ -131,8 +131,30 @@ behavior are unchanged.
 
 These are compiler, host and local resolver checks only. No simulator was booted and no app was launched; the runtime
 rehearsal above (SDK reporting `0.1.0`) was not repeated. Whether the current Mac tool accepts a handshake reporting
-`0.2.0` was not re-checked in this repository. Resolution against the published GitHub tag is unproved until that tag
-exists. This check created no tag or release.
+`0.2.0` was not re-checked in this repository at this point. Resolution against a published GitHub tag was not possible
+before the tag existed. This check created no tag or release; see the publication check below.
+
+## 0.2.0 publication
+
+On **28 November 2026**, PR #4 merged into `main` as `eae3c467b61c5620865ec4d8f0d85bfd7b08af66`. Its tree is identical
+to the PR head, which is the checked source above plus its docs-only validation commit. The annotated tag `0.2.0`
+(tag object `fce62add27b2a8a8ec8571dc4dd2895723dd82da`) peels to that merge commit, and the
+[GitHub release](https://github.com/Codex-Labs-Tech/AppShots-iOS/releases/tag/0.2.0) uses it. `0.1.0` still peels to
+`b5f9f0a` and was not rewritten.
+
+Public resolution was then checked from a clean scratch location against `https://github.com/Codex-Labs-Tech/AppShots-iOS`.
+Global and system Git configuration were disabled, as were keychain, netrc and token credentials and SSH.
+
+- A consumer with `from: "0.2.0"` and targets depending on the **TrueFrame** and **AppShots** products, and a consumer
+  with `from: "0.1.0"` depending on the **AppShots** product, each resolved to `0.2.0` at `eae3c46`. Both passed host
+  `swift build` in Debug and Release, with no warnings.
+- The `from: "0.2.0"` consumer also built with `xcodebuild` for `generic/platform=iOS Simulator` in Debug and Release.
+  These builds were unsigned, used system Git, compiled arm64 and x86_64, and reported **BUILD SUCCEEDED**.
+
+A read-only review of current Mac source found that its handshake reader decodes `version` as a plain string with no
+version allowlist, and its capture runner records the reported features without comparing versions. That review is source
+inspection, not a runtime check. These are resolution and compile checks: no app was launched and no new runtime
+capture evidence was added.
 
 ## Remaining limits
 
